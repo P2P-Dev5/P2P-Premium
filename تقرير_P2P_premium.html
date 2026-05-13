@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>تقرير إداري — قسم P2P</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03080f;
+  --bg1:#060d1c;
+  --bg2:#091428;
+  --line:rgba(255,255,255,.09);
+  --line2:rgba(64,180,255,.25);
+  --text:#f0f6ff;
+  --text2:#c2d8f0;
+  --text3:#8dafc8;
+  --muted:#5a7a98;
+  --blue:#3db8ff;
+  --blue2:#1a90e8;
+  --blueSoft:rgba(61,184,255,.10);
+  --blueBorder:rgba(61,184,255,.22);
+  --cyan:#00e5cc;
+  --cyanSoft:rgba(0,229,204,.08);
+  --gold:#f5c842;
+  --goldSoft:rgba(245,200,66,.08);
+  --r:14px;
+  --r2:20px;
+  --sidebar:272px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:"Cairo",Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  font-size:15px;
+  line-height:1.85;
+}
+
+/* ── CANVAS PARTICLES ── */
+#canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.55;
+}
+
+/* ── GLOW ORBS ── */
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(90px);
+  pointer-events:none;
+  z-index:0;
+  animation:orbFloat 14s ease-in-out infinite;
+}
+.orb1{width:520px;height:520px;top:-160px;right:-120px;background:radial-gradient(circle,rgba(30,100,220,.28),transparent 70%);animation-delay:0s}
+.orb2{width:400px;height:400px;bottom:10%;left:-100px;background:radial-gradient(circle,rgba(0,180,180,.18),transparent 70%);animation-delay:-6s}
+.orb3{width:300px;height:300px;top:45%;right:10%;background:radial-gradient(circle,rgba(61,184,255,.14),transparent 70%);animation-delay:-10s}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(-20px,30px) scale(1.06)}
+  66%{transform:translate(15px,-20px) scale(.95)}
+}
+
+/* ── PROGRESS BAR ── */
+#bar{
+  position:fixed;top:0;left:0;
+  height:2px;width:0%;
+  background:linear-gradient(90deg,var(--blue2),var(--blue),var(--cyan));
+  box-shadow:0 0 16px rgba(61,184,255,.7);
+  z-index:999;
+  transition:width .08s linear;
+}
+
+/* ── LAYOUT ── */
+.app{
+  display:grid;
+  grid-template-columns:var(--sidebar) 1fr;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;
+  top:0;right:0;
+  width:var(--sidebar);
+  height:100vh;
+  background:rgba(4,10,22,.88);
+  border-left:1px solid var(--line);
+  backdrop-filter:blur(24px);
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.sidebar::before{
+  content:"";
+  position:absolute;
+  top:-60px;right:-60px;
+  width:200px;height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(61,184,255,.10),transparent 70%);
+  pointer-events:none;
+}
+
+.brand{
+  padding:26px 22px 20px;
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+.logo-icon{
+  width:36px;height:36px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--blue2),rgba(0,80,160,.4));
+  border:1px solid var(--blueBorder);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 20px rgba(61,184,255,.20);
+  position:relative;
+  overflow:hidden;
+}
+.logo-icon::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),transparent);
+}
+.logo-letters{
+  font-size:11px;font-weight:900;
+  letter-spacing:.06em;
+  color:#fff;
+  position:relative;z-index:1;
+}
+.logo-text{
+  font-size:18px;font-weight:900;
+  letter-spacing:.06em;color:#fff;
+}
+.brand-title{
+  font-size:13px;font-weight:800;
+  color:var(--text2);
+  line-height:1.5;
+  margin-bottom:10px;
+}
+.brand-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:800;
+  color:var(--blue);
+  background:var(--blueSoft);
+  border:1px solid var(--blueBorder);
+  border-radius:999px;
+  padding:4px 10px;
+}
+.brand-tag::before{
+  content:"";
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--blue);
+  box-shadow:0 0 8px var(--blue);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(.7)}
+}
+
+.nav{
+  flex:1;
+  overflow-y:auto;
+  padding:12px 0 20px;
+}
+.nav::-webkit-scrollbar{width:0}
+.nav-label{
+  font-size:9px;font-weight:900;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:8px 22px 6px;
+}
+.nav a{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;
+  color:var(--text3);
+  padding:8px 22px;
+  font-size:12.5px;font-weight:600;
+  border-right:2px solid transparent;
+  transition:all .2s ease;
+  position:relative;
+}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav a.active{
+  color:#fff;
+  background:var(--blueSoft);
+  border-right-color:var(--blue);
+}
+.nav a.active .nav-num{
+  background:var(--blueSoft);
+  border-color:var(--blueBorder);
+  color:var(--blue);
+  box-shadow:0 0 10px rgba(61,184,255,.25);
+}
+.nav-num{
+  width:22px;height:22px;
+  border-radius:7px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:all .2s ease;
+}
+
+/* ── MAIN ── */
+.main{
+  grid-column:2;
+  padding:32px 38px 80px;
+  max-width:calc(100vw - var(--sidebar));
+}
+.wrap{max-width:1060px;margin:0 auto}
+
+/* ── HERO ── */
+.hero{
+  border-radius:var(--r2);
+  border:1px solid var(--line);
+  background:
+    linear-gradient(135deg,rgba(6,18,42,.96),rgba(3,10,22,.98)),
+    radial-gradient(ellipse at 20% -10%,rgba(61,184,255,.12),transparent 50%);
+  padding:44px 46px 36px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:24px;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-80px;left:-80px;
+  width:360px;height:360px;
+  border-radius:50%;
+  border:1px solid rgba(61,184,255,.07);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:-100px;right:5%;
+  width:280px;height:280px;
+  border-radius:50%;
+  border:1px solid rgba(61,184,255,.06);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:800;
+  color:var(--blue);
+  background:var(--blueSoft);
+  border:1px solid var(--blueBorder);
+  border-radius:999px;
+  padding:5px 14px;
+  margin-bottom:22px;
+  letter-spacing:.03em;
+}
+.hero-eyebrow span{
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--blue);
+  box-shadow:0 0 8px var(--blue);
+  animation:pulse 2s infinite;
+}
+.hero h1{
+  font-size:30px;font-weight:900;
+  color:#fff;
+  line-height:1.42;
+  max-width:720px;
+  margin-bottom:14px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  color:var(--text3);
+  font-size:14px;
+  max-width:680px;
+  line-height:1.8;
+  margin-bottom:28px;
+}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blueSoft);
+  border:1px solid var(--blueBorder);
+  color:var(--blue);
+  border-radius:12px;
+  padding:10px 18px;
+  font-family:inherit;
+  font-size:13px;font-weight:800;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.hero-btn:hover{
+  background:rgba(61,184,255,.18);
+  box-shadow:0 0 20px rgba(61,184,255,.20);
+  transform:translateY(-2px);
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border-top:1px solid var(--line);
+  margin-top:32px;
+  padding-top:26px;
+}
+.hstat{
+  padding:0 16px;
+  border-left:1px solid var(--line);
+}
+.hstat:last-child{border-left:0}
+.hstat-val{
+  display:block;
+  font-size:20px;font-weight:900;
+  color:var(--blue);
+  margin-bottom:2px;
+}
+.hstat-lbl{
+  font-size:11px;color:var(--muted);
+}
+
+/* ── SECTIONS ── */
+.section{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.038);
+  backdrop-filter:blur(12px);
+  border-radius:var(--r2);
+  padding:26px 28px;
+  margin-bottom:16px;
+  position:relative;
+  overflow:hidden;
+
+  /* entrance animation */
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .6s cubic-bezier(.22,.8,.36,1), transform .6s cubic-bezier(.22,.8,.36,1),
+              border-color .3s ease, background .3s ease;
+}
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;right:0;
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(61,184,255,.0),transparent);
+  transition:background .4s ease;
+}
+.section.vis{opacity:1;transform:none}
+.section.vis::before{
+  background:linear-gradient(270deg,transparent 0%,var(--blue) 40%,var(--cyan) 60%,transparent 100%);
+  animation:scanline .7s ease forwards;
+}
+@keyframes scanline{
+  0%{opacity:0;transform:scaleX(0);transform-origin:right}
+  50%{opacity:1;transform:scaleX(1)}
+  100%{opacity:0;transform:scaleX(1)}
+}
+.section:hover{
+  border-color:rgba(61,184,255,.18);
+  background:rgba(61,184,255,.03);
+}
+
+/* stagger children */
+.section.vis .s-child{
+  animation:childIn .5s cubic-bezier(.22,.8,.36,1) both;
+}
+.section.vis .s-child:nth-child(1){animation-delay:.08s}
+.section.vis .s-child:nth-child(2){animation-delay:.14s}
+.section.vis .s-child:nth-child(3){animation-delay:.20s}
+.section.vis .s-child:nth-child(4){animation-delay:.26s}
+.section.vis .s-child:nth-child(5){animation-delay:.32s}
+@keyframes childIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:none}
+}
+
+/* sec header */
+.sec-head{
+  display:flex;align-items:center;gap:14px;
+  padding-bottom:16px;margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.sec-num{
+  width:36px;height:36px;
+  border-radius:10px;
+  background:var(--blueSoft);
+  border:1px solid var(--blueBorder);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--blue);
+  font-size:13px;font-weight:900;
+  flex-shrink:0;
+  box-shadow:0 0 16px rgba(61,184,255,.15);
+}
+.sec-title{
+  font-size:19px;font-weight:900;
+  color:#fff;
+  line-height:1.4;
+}
+
+/* text */
+.txt{color:var(--text2);font-size:14.5px;margin-bottom:12px;line-height:1.9}
+
+/* subheading */
+.sub{
+  display:flex;align-items:center;gap:9px;
+  color:#fff;font-size:13.5px;font-weight:900;
+  margin:20px 0 10px;
+}
+.sub::before{
+  content:"";
+  width:3px;height:16px;
+  background:linear-gradient(180deg,var(--blue),var(--cyan));
+  border-radius:4px;
+  box-shadow:0 0 10px rgba(61,184,255,.4);
+}
+
+/* callout */
+.callout{
+  border:1px solid var(--blueBorder);
+  border-right:3px solid var(--blue);
+  background:var(--blueSoft);
+  border-radius:var(--r);
+  padding:14px 16px;
+  color:var(--text2);
+  font-size:14px;
+  margin:14px 0;
+  position:relative;
+}
+.callout strong{color:var(--blue)}
+
+/* lists */
+ul.cl{list-style:none;display:grid;gap:7px}
+ul.cl li{
+  position:relative;
+  color:var(--text2);
+  padding-right:18px;
+  font-size:14px;
+}
+ul.cl li::before{
+  content:"";
+  position:absolute;right:0;top:11px;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--blue);
+  box-shadow:0 0 8px rgba(61,184,255,.5);
+}
+
+/* grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+
+/* cards */
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:16px;
+  transition:all .25s ease;
+  position:relative;
+  overflow:hidden;
+}
+.card::after{
+  content:"";
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.card:hover{
+  border-color:var(--blueBorder);
+  background:var(--blueSoft);
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 20px rgba(61,184,255,.06);
+}
+.card:hover::after{opacity:1}
+.card .c-label{
+  color:var(--blue);
+  font-size:11px;font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-bottom:6px;
+}
+.card .c-val{
+  color:var(--text);
+  font-size:13.5px;font-weight:600;
+  line-height:1.7;
+}
+.card .c-icon{font-size:18px;margin-bottom:8px;opacity:.7}
+
+/* solution card */
+.sol .sol-num{
+  font-size:10px;font-weight:900;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--cyan);
+  margin-bottom:8px;
+}
+.sol h3{color:#fff;font-size:15px;font-weight:900;margin-bottom:6px}
+.sol p{color:var(--text2);font-size:13.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.tag{
+  color:var(--text3);
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:3px 9px;font-size:11px;font-weight:700;
+  transition:all .2s ease;
+}
+.card:hover .tag{border-color:rgba(61,184,255,.18);color:var(--text2)}
+
+/* rows */
+.rows{display:grid;gap:9px;margin:14px 0}
+.row{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:14px;
+  align-items:start;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  border-radius:var(--r);
+  padding:13px 14px;
+  transition:all .22s ease;
+}
+.row:hover{background:var(--blueSoft);border-color:var(--blueBorder)}
+.row h4{color:#fff;font-size:13.5px;font-weight:900}
+.row p{color:var(--text2);font-size:13.5px}
+
+/* shifts */
+.shifts{display:grid;gap:9px;margin:14px 0}
+.shift{
+  display:grid;
+  grid-template-columns:130px 220px 1fr;
+  gap:12px;align-items:center;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  border-radius:var(--r);
+  transition:all .22s ease;
+}
+.shift:hover{background:var(--blueSoft);border-color:var(--blueBorder)}
+.shift b{color:#fff;font-size:14px;font-weight:900}
+.badge{
+  display:inline-flex;width:max-content;
+  color:var(--blue);
+  background:var(--blueSoft);
+  border:1px solid var(--blueBorder);
+  border-radius:999px;
+  padding:4px 11px;
+  font-size:11.5px;font-weight:800;
+}
+.shift p{color:var(--text2);font-size:13.5px}
+
+/* flow steps */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px 0}
+.step{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  border-radius:var(--r);
+  padding:15px;
+  transition:all .25s ease;
+  position:relative;
+}
+.step:hover{border-color:var(--blueBorder);background:var(--blueSoft);transform:translateY(-3px)}
+.step-n{
+  width:28px;height:28px;
+  border-radius:9px;
+  border:1px solid var(--blueBorder);
+  background:var(--blueSoft);
+  color:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;
+  margin-bottom:10px;
+  box-shadow:0 0 12px rgba(61,184,255,.18);
+}
+.step h4{color:#fff;font-size:13px;font-weight:900;margin-bottom:4px}
+.step p{color:var(--text2);font-size:12.5px}
+
+/* connector lines between steps */
+.flow .step:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:-6px;
+  width:11px;height:1px;
+  background:linear-gradient(90deg,var(--line),var(--blue));
+  transform:translateY(-50%);
+}
+
+/* print */
+@media print{
+  .sidebar,#bar,#canvas,.orb,.hero-btn{display:none!important}
+  .app{display:block}
+  .main{padding:0;max-width:100%}
+  .section,.hero{break-inside:avoid}
+  body{background:#04090f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* responsive */
+@media(max-width:1000px){
+  .app{display:block}
+  .sidebar{display:none}
+  .main{padding:18px;max-width:100%}
+  .g2,.g3,.g4,.flow,.hero-stats{grid-template-columns:1fr}
+  .row,.shift{grid-template-columns:1fr}
+  .hero{padding:28px 24px}
+  .hero h1{font-size:24px}
+}
+
+/* ── HERO ENTRANCE ── */
+@keyframes heroIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+.hero{animation:heroIn .8s cubic-bezier(.22,.8,.36,1) both}
+.hero-eyebrow{animation:heroIn .6s cubic-bezier(.22,.8,.36,1) .1s both}
+.hero h1{animation:heroIn .7s cubic-bezier(.22,.8,.36,1) .2s both;opacity:0}
+.hero-sub{animation:heroIn .7s cubic-bezier(.22,.8,.36,1) .32s both;opacity:0}
+.hero-btn{animation:heroIn .6s cubic-bezier(.22,.8,.36,1) .42s both;opacity:0}
+.hero-stats{animation:heroIn .7s cubic-bezier(.22,.8,.36,1) .5s both;opacity:0}
+
+/* sidebar entrance */
+.sidebar{
+  animation:sideIn .7s cubic-bezier(.22,.8,.36,1) both;
+}
+@keyframes sideIn{
+  from{opacity:0;transform:translateX(30px)}
+  to{opacity:1;transform:none}
+}
+.nav a{
+  animation:navIn .4s ease both;
+}
+@keyframes navIn{
+  from{opacity:0;transform:translateX(12px)}
+  to{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div id="bar"></div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <div class="logo-icon"><div class="logo-letters">P2P</div></div>
+        <div class="logo-text">INZO</div>
+      </div>
+      <div class="brand-tag"><span></span>عرض على الإدارة</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">المحتويات</div>
+      <a href="#s1" style="animation-delay:.05s"><div class="nav-num">١</div>الملخص التنفيذي</a>
+      <a href="#s2" style="animation-delay:.08s"><div class="nav-num">٢</div>هدف التقرير</a>
+      <a href="#s3" style="animation-delay:.11s"><div class="nav-num">٣</div>طبيعة العمل</a>
+      <a href="#s4" style="animation-delay:.14s"><div class="nav-num">٤</div>مهام الموظف</a>
+      <a href="#s5" style="animation-delay:.17s"><div class="nav-num">٥</div>المتابعة والتدقيق</a>
+      <a href="#s6" style="animation-delay:.20s"><div class="nav-num">٦</div>مسؤول الشفت</a>
+      <a href="#s7" style="animation-delay:.23s"><div class="nav-num">٧</div>تشغيل المسؤول</a>
+      <a href="#s8" style="animation-delay:.26s"><div class="nav-num">٨</div>هيكل التغطية</a>
+      <a href="#s9" style="animation-delay:.29s"><div class="nav-num">٩</div>أسباب الضغط</a>
+      <a href="#s10" style="animation-delay:.32s"><div class="nav-num">١٠</div>الحلول البرمجية</a>
+      <a href="#s11" style="animation-delay:.35s"><div class="nav-num">١١</div>خطة التطبيق</a>
+      <a href="#s12" style="animation-delay:.38s"><div class="nav-num">١٢</div>الأثر المتوقع</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="wrap">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="hero-eyebrow"><span></span>1#</div>
+        <h1>تقرير أعمال قسم P2P اليومية<br><em>والحلول التقنية لتقليل الاعتماد على عدد كبير من الموظفين</em></h1>
+        <p class="hero-sub">التقرير يعرض بصورة منظمة كل أعمال القسم اليومية، ودور الموظفين ومسؤولي الشفتات، مع تحليل نقاط الضغط الحالية وعرض حلول برمجية واقعية وقابلة للتنفيذ داخل المنصة.</p>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-val">١٢ محور</span><span class="hstat-lbl">تقرير شامل ومنظم</span></div>
+          <div class="hstat"><span class="hstat-val">٣ حلول</span><span class="hstat-lbl">برمجية قابلة للتنفيذ</span></div>
+          <div class="hstat"><span class="hstat-val">مسؤول + موظف</span><span class="hstat-lbl">تغطية الشفتات الأساسية</span></div>
+          <div class="hstat"><span class="hstat-val">تدريجي</span><span class="hstat-lbl">بدون تعطيل التشغيل</span></div>
+        </div>
+      </header>
+
+      <!-- S1 -->
+      <section id="s1" class="section">
+        <div class="sec-head s-child"><div class="sec-num">١</div><div class="sec-title">الملخص التنفيذي</div></div>
+        <p class="txt s-child">بناءً على طلب الإدارة، تم إعداد هذا التقرير لتوضيح جميع الأعمال اليومية داخل قسم P2P، سواء الأعمال التي يقوم بها الموظفون أو مسؤولو الشفتات، مع عرض الحلول البرمجية التي يمكن تنفيذها داخل المنصة لتقليل الضغط التشغيلي وتقليل الحاجة لعدد كبير من الموظفين.</p>
+        <p class="txt s-child">طبيعة عمل القسم لا تعتمد على متابعة الطلبات فقط، ولكن تشمل متابعة المناشدات، الرد على استفسارات التجار والعملاء، التنسيق مع الأقسام الأخرى، توثيق الأخطاء والحالات، ومراجعة الطلبات التي تحتاج إجراء تصحيحي.</p>
+        <div class="g2 s-child">
+          <div class="card"><div class="c-label">الصورة الحالية</div><div class="c-val">جزء يحتاج خبرة وتدخل مباشر، وجزء آخر متكرر يمكن تقليله بالتنظيم والتحسينات.</div></div>
+          <div class="card"><div class="c-label">الموظفون</div><div class="c-val">متابعة الطلبات، المناشدات، التلغرام، التوثيق، ورفع الحالات الحساسة للمسؤول.</div></div>
+          <div class="card"><div class="c-label">مسؤول الشفت</div><div class="c-val">لا يكون توجيهي فقط، بل يستلم مهام تشغيلية بجانب دوره كمسؤول.</div></div>
+          <div class="card"><div class="c-label">الحلول التقنية</div><div class="c-val">مركز مساعدة، رسائل تلقائية حسب حالة الطلب، وخريطة مشاكل قبل فتح المناشدة.</div></div>
+        </div>
+        <div class="callout s-child"><strong>الخلاصة:</strong> يمكن تقليل الاعتماد على عدد كبير من الموظفين إذا تم تنظيم المتابعة، وتحويل مسؤول الشفت إلى عنصر تشغيلي بجانب دوره الإداري، وتنفيذ تحسينات بسيطة داخل المنصة تقلل الأسئلة المتكررة والحالات غير الواضحة.</div>
+      </section>
+
+      <!-- S2 -->
+      <section id="s2" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٢</div><div class="sec-title">هدف التقرير</div></div>
+        <p class="txt s-child">الهدف من التقرير هو عرض طبيعة العمل داخل قسم P2P بصورة واضحة للإدارة، بحيث يكون واضحاً ما الذي يقوم به الموظف يومياً، وما الذي يقوم به مسؤول الشفت، وما هي النقاط التي يمكن تحسينها لتقليل الضغط وتقليل الحاجة إلى عدد كبير من الموظفين.</p>
+        <p class="txt s-child">التقرير يركز على ثلاث نقاط أساسية: أولاً توضيح الأعمال اليومية داخل القسم، ثانياً تنظيم آلية المتابعة والتدقيق، وثالثاً عرض حلول برمجية واقعية يمكن تنفيذها داخل المنصة وتؤثر فعلياً على حجم التواصل اليدوي والضغط اليومي.</p>
+        <div class="callout s-child">المطلوب ليس تقليل العدد بشكل عشوائي، بل إعادة تنظيم طريقة التشغيل بحيث يبقى التدخل البشري في الحالات التي تحتاج خبرة وقرار، أما الأسئلة المتكررة والتوجيهات البسيطة فيتم تقليلها من خلال المنصة نفسها.</div>
+      </section>
+
+      <!-- S3 -->
+      <section id="s3" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٣</div><div class="sec-title">طبيعة عمل قسم P2P اليومية</div></div>
+        <p class="txt s-child">قسم P2P يتعامل يومياً مع دورة تشغيل كاملة تبدأ من فتح الطلب ومتابعته، مروراً بحالات الإيداع والسحب، ثم التعامل مع المناشدات والنزاعات بين العميل والتاجر، وانتهاءً بتوثيق الحالات والأخطاء والإجراءات التصحيحية.</p>
+        <p class="txt s-child">العمل داخل القسم ليس كله بنفس الدرجة من التعقيد. بعض الحالات تكون طبيعية ولا تحتاج تدخل مباشر، وبعضها يحتاج تدخل سريع بسبب وجود مناشدة أو تأخير أو إثبات غير واضح أو سلوك متكرر.</p>
+        <div class="g4 s-child">
+          <div class="card"><div class="c-label">تشغيل يومي</div><div class="c-val">متابعة الطلبات، حالات الإيداع والسحب، ومراجعة سير العملية داخل المنصة.</div></div>
+          <div class="card"><div class="c-label">حل النزاعات</div><div class="c-val">متابعة المناشدات، مراجعة سبب النزاع، وفحص الإثباتات والبيانات.</div></div>
+          <div class="card"><div class="c-label">تواصل وتشغيل</div><div class="c-val">الرد على التلغرام والتنسيق مع العملاء والتجار والأقسام الداخلية.</div></div>
+          <div class="card"><div class="c-label">توثيق ورقابة</div><div class="c-val">تسجيل الأخطاء، تعليق أو رفع تعليق الحسابات، وتوثيق الحالات داخل نماذج القسم.</div></div>
+        </div>
+      </section>
+
+      <!-- S4 -->
+      <section id="s4" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٤</div><div class="sec-title">مهام الموظف اليومية داخل القسم</div></div>
+        <p class="txt s-child">موظف قسم P2P يقوم بدور تشغيلي مباشر. هو يتابع الطلبات، يتعامل مع المناشدات، يرد على الاستفسارات، ويتأكد من أن الحالات التي تظهر أثناء الشفت يتم التعامل معها بشكل صحيح أو رفعها لمسؤول الشفت عند الحاجة.</p>
+        <div class="sub s-child">أولاً: متابعة الطلبات</div>
+        <ul class="cl s-child">
+          <li>متابعة طلبات الإيداع والسحب والتأكد من أن سير الطلب يتم بشكل طبيعي.</li>
+          <li>مراجعة الطلبات التي يظهر فيها تأخير أو ملاحظة أو شات بين الأطراف يدل على وجود مشكلة.</li>
+          <li>مراجعة الطلبات المكتملة عند الحاجة أو ضمن عينة مراجعة يومية حسب حجم العمل.</li>
+          <li>مراجعة الطلبات الملغاة والمنتهية الصلاحية لمعرفة هل يوجد سبب متكرر أو سلوك يحتاج إجراء.</li>
+        </ul>
+        <div class="sub s-child">ثانياً: متابعة المناشدات</div>
+        <ul class="cl s-child">
+          <li>مراجعة سبب فتح المناشدة وتحديد هل المشكلة من العميل أو التاجر أو بسبب نقص بيانات.</li>
+          <li>فحص إثباتات التحويل والبيانات المرفقة داخل الطلب.</li>
+          <li>المساعدة في حل النزاع بين الأطراف حسب الإجراءات المعتمدة.</li>
+          <li>رفع المناشدات الحساسة أو غير الواضحة لمسؤول الشفت لاتخاذ القرار المناسب.</li>
+        </ul>
+        <div class="sub s-child">ثالثاً: التواصل والتوثيق</div>
+        <ul class="cl s-child">
+          <li>الرد على استفسارات العملاء والتجار عبر التلغرام أو القنوات المعتمدة.</li>
+          <li>تجهيز الرد المناسب حسب نوع الحالة، مع مراعاة سياسة القسم وطريقة التعامل الصحيحة.</li>
+          <li>التنسيق مع الأقسام الأخرى مثل المالي أو الدعم أو القسم المختص عند الحاجة.</li>
+          <li>توثيق المشاكل والأخطاء والحالات المهمة داخل نماذج القسم أو قاعدة البيانات.</li>
+          <li>تسجيل حالات تعليق الحساب أو رفع التعليق بعد حل المشكلة، مع توضيح سبب الإجراء.</li>
+        </ul>
+      </section>
+
+      <!-- S5 -->
+      <section id="s5" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٥</div><div class="sec-title">طريقة المتابعة والتدقيق المقترحة</div></div>
+        <p class="txt s-child">ليس من الضروري متابعة كل طلب لحظة بلحظة أثناء وجوده على المنصة، لأن الطلب في وضعه الطبيعي يكون بين العميل والتاجر، وكل طرف مسؤول عن تنفيذ الخطوات المطلوبة منه خلال مدة الطلب.</p>
+        <div class="rows s-child">
+          <div class="row"><h4>الطلبات التي عليها مناشدة</h4><p>تدقيق كامل ومراجعة سبب النزاع والإثباتات لأنها تمثل وجود مشكلة فعلية بين الأطراف وتحتاج قرار أو إجراء.</p></div>
+          <div class="row"><h4>الطلبات الملغاة</h4><p>مراجعة السبب ومعرفة هل الإلغاء طبيعي أو مرتبط بسلوك متكرر، لاكتشاف المشاكل المتكررة أو سوء استخدام الطلبات.</p></div>
+          <div class="row"><h4>الطلبات منتهية الصلاحية</h4><p>مراجعة عينة أو مراجعة كاملة حسب حجم الحالات ومدى تكرارها لأنها قد تكشف تأخير من طرف معين أو عدم فهم للخطوات.</p></div>
+          <div class="row"><h4>الطلبات التي تحتوي على شات أو ملاحظات</h4><p>مراجعة المحادثة لمعرفة هل يوجد تأخير أو مخالفة أو سوء تعامل، لأن الشات غالباً يظهر سبب المشكلة قبل وصولها لمناشدة.</p></div>
+          <div class="row"><h4>الطلبات المكتملة بشكل طبيعي</h4><p>مراجعة عينة يومية حسب حجم الطلبات وليس كل الطلبات بالكامل، للحفاظ على الرقابة بدون استهلاك وقت كبير في طلبات سليمة.</p></div>
+        </div>
+        <div class="callout s-child">الهدف من هذه الطريقة هو عدم إضاعة وقت الموظفين في متابعة كل الطلبات بنفس الدرجة، بل التركيز على الحالات التي يمكن أن ينتج عنها خطأ أو شكوى أو إجراء تصحيحي.</div>
+      </section>
+
+      <!-- S6 -->
+      <section id="s6" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٦</div><div class="sec-title">مهام مسؤول الشفت</div></div>
+        <p class="txt s-child">مسؤول الشفت هو نقطة التحكم داخل الدوام، ودوره الأساسي هو ضمان أن الشفت يسير بشكل صحيح، وأن الحالات المهمة لا تتراكم أو تضيع بدون متابعة.</p>
+        <div class="g2 s-child">
+          <div class="card">
+            <div class="c-label">المهام الإدارية والرقابية</div>
+            <ul class="cl" style="margin-top:8px">
+              <li>إدارة الشفت ومتابعة ضغط العمل طوال فترة الدوام.</li>
+              <li>توزيع المهام بين الموظفين حسب الضغط وحجم الحالات.</li>
+              <li>التأكد من عدم تراكم الحالات أو ترك أي حالة بدون متابعة.</li>
+              <li>مراجعة أداء الموظفين أثناء الشفت وتسجيل الملاحظات.</li>
+              <li>تسجيل أخطاء الموظفين وتحديد سبب الخطأ أو الموظف المسؤول عنه.</li>
+              <li>رفع المشاكل اليومية أو الحالات المهمة للإدارة في الجروب المخصص.</li>
+              <li>تسليم الشفت التالي بشكل واضح ومنظم.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="c-label">المهام التشغيلية والحالات الحساسة</div>
+            <ul class="cl" style="margin-top:8px">
+              <li>التدخل في المناشدات الحساسة أو الحالات التي تحتاج قرار.</li>
+              <li>مراجعة الحالات التي يتم رفعها من الموظف.</li>
+              <li>التأكد من صحة الردود والإجراءات قبل إغلاق الحالة.</li>
+              <li>التنسيق مع المالي أو الدعم عند وجود حالة تحتاج تدخل خارجي.</li>
+              <li>متابعة الحالات المتأخرة أو التي تحتاج تحديث سريع.</li>
+              <li>إقرار الإجراء المناسب عند وجود خطأ أو مخالفة.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- S7 -->
+      <section id="s7" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٧</div><div class="sec-title">الاستفادة من مسؤول الشفت كموظف داخل الشفت</div></div>
+        <p class="txt s-child">في النموذج المقترح لتقليل العدد، لا يكون مسؤول الشفت دوره توجيهي فقط، بل يتم التعامل معه كجزء من التشغيل اليومي داخل الشفت. بمعنى أنه يستلم مهام كموظف طبيعي بجانب مهامه كمسؤول، مع بقاء صلاحياته في التدخل والمتابعة واتخاذ القرار.</p>
+        <p class="txt s-child">هذا لا يعني تحميل مسؤول الشفت فوق طاقته، بل يعني أن طبيعة دوره أساساً قائمة على المتابعة والمعرفة بضغط الشفت، وبالتالي يمكنه استلام جزء من الطلبات أو المناشدات أو الردود التشغيلية.</p>
+        <div class="callout s-child"><strong>نقطة مهمة:</strong> وجود مسؤول شفت مع موظف واحد قد يكون كافياً في الشفت، لأن المسؤول يغطي دور الإدارة والتشغيل معاً، وهذا يفتح مجال لتقليل موظف إضافي دائم داخل الشفت.</div>
+        <div class="sub s-child">مهام يمكن أن يستلمها مسؤول الشفت بجانب دوره</div>
+        <ul class="cl s-child">
+          <li>متابعة جزء من الطلبات اليومية حسب التوزيع.</li>
+          <li>استلام جزء من المناشدات أو الحالات التي تحتاج خبرة أعلى.</li>
+          <li>الرد على بعض الاستفسارات التشغيلية عند الحاجة.</li>
+          <li>مراجعة الطلبات الملغاة أو المنتهية الصلاحية عند الحاجة.</li>
+          <li>متابعة الحالات التي تحتوي على شات أو ملاحظات واضحة.</li>
+          <li>توثيق الحالات المهمة أو مراجعة التوثيق بعد الموظف.</li>
+        </ul>
+      </section>
+
+      <!-- S8 -->
+      <section id="s8" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٨</div><div class="sec-title">هيكل التغطية المقترح</div></div>
+        <p class="txt s-child">بناءً على توزيع المهام وإمكانية استفادة مسؤول الشفت كعنصر تشغيلي، يمكن تنظيم التغطية بالشكل التالي، مع الحفاظ على وجود مسؤول في الشفتات الأساسية لضمان القرار والمتابعة.</p>
+        <div class="shifts s-child">
+          <div class="shift"><b>الصباحي</b><span class="badge">مسؤول شفت + موظف</span><p>مسؤول الشفت يستلم جزءاً من التشغيل بجانب الإدارة، والموظف يتابع الحالات اليومية والمراجعات المطلوبة.</p></div>
+          <div class="shift"><b>المسائي</b><span class="badge">مسؤول شفت + موظف</span><p>نفس النظام، مع متابعة ضغط الشفت والتدخل في المناشدات أو الحالات الحساسة.</p></div>
+          <div class="shift"><b>دعم مسائي</b><span class="badge">عند الحاجة فقط</span><p>لا يكون وجود دائم، ويتم استخدامه فقط وقت الضغط أو تراكم المناشدات أو الحالات الطارئة.</p></div>
+          <div class="shift"><b>الخفر</b><span class="badge">موظف واحد</span><p>لمتابعة الحالات الضرورية فقط، وليس للتشغيل الكامل مثل الشفتات الأساسية.</p></div>
+        </div>
+        <div class="callout s-child">الموظفون الذين سيتم تقليل دورهم داخل قسم P2P لا يعني الاستغناء عنهم بالكامل، بل يمكن الاستفادة منهم في أقسام أخرى داخل الشركة حسب الحاجة.</div>
+      </section>
+
+      <!-- S9 -->
+      <section id="s9" class="section">
+        <div class="sec-head s-child"><div class="sec-num">٩</div><div class="sec-title">أسباب الضغط الحالي داخل القسم</div></div>
+        <p class="txt s-child">جزء كبير من ضغط القسم لا يأتي من الحالات المعقدة فقط، بل من أسئلة متكررة وتوجيهات بسيطة تصل يومياً من العملاء والتجار. هذه الأسئلة تستهلك وقت الموظفين رغم أن أغلبها يمكن توضيحه داخل المنصة نفسها.</p>
+        <div class="rows s-child">
+          <div class="row"><h4>ماذا أفعل بعد فتح الطلب؟</h4><p>العميل أو التاجر لا يعرف الخطوة التالية. يمكن تقليل ذلك برسالة تلقائية عند فتح الطلب.</p></div>
+          <div class="row"><h4>متى أستطيع فتح مناشدة؟</h4><p>السؤال يتكرر في التلغرام أو داخل الشات. يمكن توضيحه داخل مركز المساعدة أو صفحة الطلب.</p></div>
+          <div class="row"><h4>لماذا تم إلغاء الطلب؟</h4><p>عدم وجود توضيح مباشر بعد تغيير الحالة يزيد التواصل. الحل رسالة تلقائية توضح سبب الإلغاء والخطوة التالية.</p></div>
+          <div class="row"><h4>ما المطلوب في إثبات التحويل؟</h4><p>كثرة الإثباتات الناقصة أو غير الواضحة تستهلك وقت المراجعة. الحل خريطة مشاكل قبل المناشدة تطلب البيانات المطلوبة.</p></div>
+          <div class="row"><h4>ماذا أفعل إذا لم يصل OTP؟</h4><p>سؤال متكرر يمكن شرحه بخطوات ثابتة ضمن مركز المساعدة ورسائل الحالة.</p></div>
+        </div>
+      </section>
+
+      <!-- S10 -->
+      <section id="s10" class="section">
+        <div class="sec-head s-child"><div class="sec-num">١٠</div><div class="sec-title">الحلول البرمجية المقترحة</div></div>
+        <p class="txt s-child">الحلول التالية تم اختيارها لأنها واقعية وقابلة للتنفيذ داخل المنصة بدون الحاجة لتغيير النظام بالكامل. الهدف منها تقليل التكرار، توضيح الخطوات، وتجهيز الحالة قبل وصولها للموظف.</p>
+        <div class="g3 s-child">
+          <div class="card sol">
+            <div class="sol-num">الحل الأول</div>
+            <h3>مركز مساعدة مختصر داخل المنصة</h3>
+            <p>صفحة بسيطة تحتوي على الأسئلة والمشاكل الأكثر تكراراً، وتكون مرتبطة من القائمة أو من صفحة الطلب.</p>
+            <div class="tags"><span class="tag">متى يمكن فتح مناشدة؟</span><span class="tag">ما المطلوب في الإثبات؟</span><span class="tag">مشكلة OTP</span><span class="tag">الطلب الملغي</span></div>
+          </div>
+          <div class="card sol">
+            <div class="sol-num">الحل الثاني</div>
+            <h3>رسائل توجيهية تلقائية حسب حالة الطلب</h3>
+            <p>كل حالة طلب يكون لها رسالة واضحة تظهر للعميل أو التاجر وتشرح ما حدث وما الخطوة التالية.</p>
+            <div class="tags"><span class="tag">فتح الطلب</span><span class="tag">تم التحويل</span><span class="tag">قرب الانتهاء</span><span class="tag">فتح مناشدة</span></div>
+          </div>
+          <div class="card sol">
+            <div class="sol-num">الحل الثالث</div>
+            <h3>خريطة مشاكل قبل فتح المناشدة</h3>
+            <p>قبل فتح المناشدة يختار المستخدم سبب المشكلة، ثم تظهر له التعليمات والبيانات المطلوبة.</p>
+            <div class="tags"><span class="tag">لم أستلم المبلغ</span><span class="tag">لم يتم التحرير</span><span class="tag">إثبات غير واضح</span><span class="tag">مشكلة OTP</span></div>
+          </div>
+        </div>
+        <div class="sub s-child">لماذا هذه الحلول مناسبة؟</div>
+        <ul class="cl s-child">
+          <li>لا تحتاج بناء منصة جديدة بالكامل، بل تحسينات داخل المنصة الحالية.</li>
+          <li>تعالج أكثر أسباب التواصل المتكرر مع الموظفين.</li>
+          <li>تجعل العميل أو التاجر يفهم الخطوة التالية بدون الرجوع للموظف في كل مرة.</li>
+          <li>تجعل المناشدة التي تصل للموظف أوضح وأكمل من البداية.</li>
+          <li>تساعد مسؤول الشفت على إدارة الشفت بعدد أقل من خلال تقليل الحالات العشوائية.</li>
+        </ul>
+      </section>
+
+      <!-- S11 -->
+      <section id="s11" class="section">
+        <div class="sec-head s-child"><div class="sec-num">١١</div><div class="sec-title">خطة تطبيق مبسطة للحلول البرمجية</div></div>
+        <p class="txt s-child">يمكن تنفيذ التحسينات على مراحل بسيطة حتى لا يتم تعطيل العمل أو تحميل البرمجة مشروع كبير دفعة واحدة.</p>
+        <div class="flow s-child">
+          <div class="step"><div class="step-n">١</div><h4>تجميع الأسئلة المتكررة</h4><p>حصر الأسئلة التي تتكرر يومياً من العملاء والتجار من خلال التلغرام والمناشدات.</p></div>
+          <div class="step"><div class="step-n">٢</div><h4>كتابة المحتوى</h4><p>تجهيز نصوص مختصرة وواضحة لكل سؤال وكل حالة طلب، بالعربي والإنجليزي عند الحاجة.</p></div>
+          <div class="step"><div class="step-n">٣</div><h4>ربط الرسائل بالحالات</h4><p>ربط كل Order Status برسالة تلقائية تظهر للطرف المعني حسب نوع المستخدم.</p></div>
+          <div class="step"><div class="step-n">٤</div><h4>إضافة خريطة المناشدة</h4><p>إضافة اختيار سبب المشكلة قبل فتح المناشدة وطلب البيانات الأساسية حسب السبب.</p></div>
+        </div>
+      </section>
+
+      <!-- S12 -->
+      <section id="s12" class="section">
+        <div class="sec-head s-child"><div class="sec-num">١٢</div><div class="sec-title">الأثر المتوقع على القسم</div></div>
+        <div class="g2 s-child">
+          <div class="card"><div class="c-label">تقليل التواصل المتكرر</div><div class="c-val">العميل والتاجر يحصلون على التوجيه من داخل المنصة بدلاً من الرجوع للتلغرام في كل خطوة.</div></div>
+          <div class="card"><div class="c-label">تسريع التعامل مع المناشدات</div><div class="c-val">المناشدة تصل بسبب أوضح وبيانات أكثر اكتمالاً، فيقل وقت السؤال والمراجعة.</div></div>
+          <div class="card"><div class="c-label">إدارة أوضح للشفت</div><div class="c-val">مسؤول الشفت يركز على الحالات المهمة بدلاً من الانشغال بتوجيهات بسيطة متكررة.</div></div>
+          <div class="card"><div class="c-label">تقليل الاعتماد على عدد كبير</div><div class="c-val">مع تنظيم المتابعة وتشغيل مسؤول الشفت، يمكن تشغيل الشفت بعدد أقل والاستفادة من بعض الموظفين في أقسام أخرى.</div></div>
+        </div>
+        <div class="callout s-child">الأثر المتوقع ليس فقط تقليل العدد، بل تحسين جودة التشغيل؛ لأن الحالات التي تصل للموظف ستكون أوضح، والموظف سيركز على الحالات التي تحتاج خبرة وتدخل فعلي.</div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+/* ── CANVAS PARTICLES ── */
+const C = document.getElementById('canvas');
+const ctx = C.getContext('2d');
+let W, H, pts = [];
+
+function resize(){
+  W = C.width = window.innerWidth;
+  H = C.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function mkPt(){
+  return {
+    x: Math.random()*W,
+    y: Math.random()*H,
+    r: Math.random()*1.2 + .2,
+    vx: (Math.random()-.5)*.25,
+    vy: (Math.random()-.5)*.25,
+    a: Math.random(),
+    da: (Math.random()-.5)*.006
+  };
+}
+for(let i=0;i<90;i++) pts.push(mkPt());
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.a += p.da;
+    if(p.a < 0 || p.a > 1) p.da *= -1;
+    if(p.x < 0) p.x = W;
+    if(p.x > W) p.x = 0;
+    if(p.y < 0) p.y = H;
+    if(p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(100,190,255,${p.a * .45})`;
+    ctx.fill();
+  });
+  // draw subtle connecting lines
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx = pts[i].x - pts[j].x;
+      const dy = pts[i].y - pts[j].y;
+      const d = Math.sqrt(dx*dx+dy*dy);
+      if(d < 110){
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.strokeStyle = `rgba(61,184,255,${(1-d/110)*.06})`;
+        ctx.lineWidth = .5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ── PROGRESS BAR ── */
+const bar = document.getElementById('bar');
+window.addEventListener('scroll', () => {
+  const max = document.body.scrollHeight - window.innerHeight;
+  bar.style.width = (max > 0 ? (window.scrollY/max)*100 : 0) + '%';
+}, {passive:true});
+
+/* ── INTERSECTION OBSERVER — section reveal ── */
+const sections = [...document.querySelectorAll('.section')];
+const navLinks = [...document.querySelectorAll('.nav a')];
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('vis');
+  });
+},{threshold:.06, rootMargin:'0px 0px -30px 0px'});
+sections.forEach(s => io.observe(s));
+
+/* ── ACTIVE NAV LINK ── */
+function syncNav(){
+  let cur = sections[0]?.id;
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 180) cur = s.id;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+}
+window.addEventListener('scroll', syncNav, {passive:true});
+syncNav();
+
+navLinks.forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
