@@ -36,7 +36,7 @@ body{
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
-  overflow-x:hidden;
+  overflow:hidden;
   font-size:15px;
   line-height:1.85;
 }
@@ -119,6 +119,8 @@ body{
 .logo{
   display:flex;align-items:center;gap:10px;
   margin-bottom:14px;
+  cursor:pointer;
+  user-select:none;
 }
 .logo-icon{
   width:36px;height:36px;
@@ -225,6 +227,8 @@ body{
   grid-column:2;
   padding:32px 38px 80px;
   max-width:calc(100vw - var(--sidebar));
+  height:100vh;
+  overflow-y:auto;
 }
 .wrap{max-width:1060px;margin:0 auto}
 
@@ -602,6 +606,51 @@ ul.cl li::before{
   transform:translateY(-50%);
 }
 
+
+
+/* ── HERO VISIBILITY PER TAB ── */
+.hero.is-hidden{
+  display:none!important;
+}
+
+/* ── SIDEBAR COLLAPSE + SINGLE TAB VIEW ── */
+body.sidebar-collapsed{
+  --sidebar:72px;
+}
+body.sidebar-collapsed .sidebar{
+  width:var(--sidebar);
+}
+body.sidebar-collapsed .brand{
+  padding:26px 14px 16px;
+}
+body.sidebar-collapsed .logo{
+  justify-content:center;
+  margin-bottom:0;
+}
+body.sidebar-collapsed .logo-text,
+body.sidebar-collapsed .brand-title,
+body.sidebar-collapsed .brand-tag,
+body.sidebar-collapsed .nav-label{
+  display:none;
+}
+body.sidebar-collapsed .nav a{
+  justify-content:center;
+  gap:0;
+  padding:9px 0;
+  font-size:0;
+}
+body.sidebar-collapsed .nav-num{
+  font-size:10px;
+}
+.section{
+  display:none;
+}
+.section.active-panel{
+  display:block;
+  opacity:1;
+  transform:none;
+}
+
 /* print */
 @media print{
   .sidebar,#bar,#canvas,.orb,.hero-btn{display:none!important}
@@ -665,22 +714,22 @@ ul.cl li::before{
         <div class="logo-icon"><div class="logo-letters">P2P</div></div>
         <div class="logo-text">INZO</div>
       </div>
-      <div class="brand-tag"><span></span>عرض على الإدارة</div>
+      <div class="brand-tag"><span></span>تقرير إداري</div>
     </div>
     <nav class="nav">
       <div class="nav-label">المحتويات</div>
-      <a href="#s1" style="animation-delay:.05s"><div class="nav-num">١</div>الملخص التنفيذي</a>
-      <a href="#s2" style="animation-delay:.08s"><div class="nav-num">٢</div>هدف التقرير</a>
-      <a href="#s3" style="animation-delay:.11s"><div class="nav-num">٣</div>طبيعة العمل</a>
-      <a href="#s4" style="animation-delay:.14s"><div class="nav-num">٤</div>مهام الموظف</a>
-      <a href="#s5" style="animation-delay:.17s"><div class="nav-num">٥</div>المتابعة والتدقيق</a>
-      <a href="#s6" style="animation-delay:.20s"><div class="nav-num">٦</div>مسؤول الشفت</a>
-      <a href="#s7" style="animation-delay:.23s"><div class="nav-num">٧</div>تشغيل المسؤول</a>
-      <a href="#s8" style="animation-delay:.26s"><div class="nav-num">٨</div>هيكل التغطية</a>
-      <a href="#s9" style="animation-delay:.29s"><div class="nav-num">٩</div>أسباب الضغط</a>
-      <a href="#s10" style="animation-delay:.32s"><div class="nav-num">١٠</div>الحلول البرمجية</a>
-      <a href="#s11" style="animation-delay:.35s"><div class="nav-num">١١</div>خطة التطبيق</a>
-      <a href="#s12" style="animation-delay:.38s"><div class="nav-num">١٢</div>الأثر المتوقع</a>
+      <a href="#s1" style="animation-delay:.05s"><div class="nav-num">1</div>الملخص التنفيذي</a>
+      <a href="#s2" style="animation-delay:.08s"><div class="nav-num">2</div>هدف التقرير</a>
+      <a href="#s3" style="animation-delay:.11s"><div class="nav-num">3</div>طبيعة العمل</a>
+      <a href="#s4" style="animation-delay:.14s"><div class="nav-num">4</div>مهام الموظف</a>
+      <a href="#s5" style="animation-delay:.17s"><div class="nav-num">5</div>المتابعة والتدقيق</a>
+      <a href="#s6" style="animation-delay:.20s"><div class="nav-num">6</div>مسؤول الشفت</a>
+      <a href="#s7" style="animation-delay:.23s"><div class="nav-num">7</div>تشغيل المسؤول</a>
+      <a href="#s8" style="animation-delay:.26s"><div class="nav-num">8</div>هيكل التغطية</a>
+      <a href="#s9" style="animation-delay:.29s"><div class="nav-num">9</div>أسباب الضغط</a>
+      <a href="#s10" style="animation-delay:.32s"><div class="nav-num">10</div>الحلول البرمجية</a>
+      <a href="#s11" style="animation-delay:.35s"><div class="nav-num">11</div>خطة التطبيق</a>
+      <a href="#s12" style="animation-delay:.38s"><div class="nav-num">12</div>الأثر المتوقع</a>
     </nav>
   </aside>
 
@@ -689,12 +738,12 @@ ul.cl li::before{
 
       <!-- HERO -->
       <header class="hero">
-        <div class="hero-eyebrow"><span></span>1#</div>
+        <div class="hero-eyebrow"><span></span>P2P</div>
         <h1>تقرير أعمال قسم P2P اليومية<br><em>والحلول التقنية لتقليل الاعتماد على عدد كبير من الموظفين</em></h1>
         <p class="hero-sub">التقرير يعرض بصورة منظمة كل أعمال القسم اليومية، ودور الموظفين ومسؤولي الشفتات، مع تحليل نقاط الضغط الحالية وعرض حلول برمجية واقعية وقابلة للتنفيذ داخل المنصة.</p>
         <div class="hero-stats">
-          <div class="hstat"><span class="hstat-val">١٢ محور</span><span class="hstat-lbl">تقرير شامل ومنظم</span></div>
-          <div class="hstat"><span class="hstat-val">٣ حلول</span><span class="hstat-lbl">برمجية قابلة للتنفيذ</span></div>
+          <div class="hstat"><span class="hstat-val">12 محور</span><span class="hstat-lbl">تقرير شامل ومنظم</span></div>
+          <div class="hstat"><span class="hstat-val">3 حلول</span><span class="hstat-lbl">برمجية قابلة للتنفيذ</span></div>
           <div class="hstat"><span class="hstat-val">مسؤول + موظف</span><span class="hstat-lbl">تغطية الشفتات الأساسية</span></div>
           <div class="hstat"><span class="hstat-val">تدريجي</span><span class="hstat-lbl">بدون تعطيل التشغيل</span></div>
         </div>
@@ -702,7 +751,7 @@ ul.cl li::before{
 
       <!-- S1 -->
       <section id="s1" class="section">
-        <div class="sec-head s-child"><div class="sec-num">١</div><div class="sec-title">الملخص التنفيذي</div></div>
+        <div class="sec-head s-child"><div class="sec-num">1</div><div class="sec-title">الملخص التنفيذي</div></div>
         <p class="txt s-child">بناءً على طلب الإدارة، تم إعداد هذا التقرير لتوضيح جميع الأعمال اليومية داخل قسم P2P، سواء الأعمال التي يقوم بها الموظفون أو مسؤولو الشفتات، مع عرض الحلول البرمجية التي يمكن تنفيذها داخل المنصة لتقليل الضغط التشغيلي وتقليل الحاجة لعدد كبير من الموظفين.</p>
         <p class="txt s-child">طبيعة عمل القسم لا تعتمد على متابعة الطلبات فقط، ولكن تشمل متابعة المناشدات، الرد على استفسارات التجار والعملاء، التنسيق مع الأقسام الأخرى، توثيق الأخطاء والحالات، ومراجعة الطلبات التي تحتاج إجراء تصحيحي.</p>
         <div class="g2 s-child">
@@ -716,7 +765,7 @@ ul.cl li::before{
 
       <!-- S2 -->
       <section id="s2" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٢</div><div class="sec-title">هدف التقرير</div></div>
+        <div class="sec-head s-child"><div class="sec-num">2</div><div class="sec-title">هدف التقرير</div></div>
         <p class="txt s-child">الهدف من التقرير هو عرض طبيعة العمل داخل قسم P2P بصورة واضحة للإدارة، بحيث يكون واضحاً ما الذي يقوم به الموظف يومياً، وما الذي يقوم به مسؤول الشفت، وما هي النقاط التي يمكن تحسينها لتقليل الضغط وتقليل الحاجة إلى عدد كبير من الموظفين.</p>
         <p class="txt s-child">التقرير يركز على ثلاث نقاط أساسية: أولاً توضيح الأعمال اليومية داخل القسم، ثانياً تنظيم آلية المتابعة والتدقيق، وثالثاً عرض حلول برمجية واقعية يمكن تنفيذها داخل المنصة وتؤثر فعلياً على حجم التواصل اليدوي والضغط اليومي.</p>
         <div class="callout s-child">المطلوب ليس تقليل العدد بشكل عشوائي، بل إعادة تنظيم طريقة التشغيل بحيث يبقى التدخل البشري في الحالات التي تحتاج خبرة وقرار، أما الأسئلة المتكررة والتوجيهات البسيطة فيتم تقليلها من خلال المنصة نفسها.</div>
@@ -724,7 +773,7 @@ ul.cl li::before{
 
       <!-- S3 -->
       <section id="s3" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٣</div><div class="sec-title">طبيعة عمل قسم P2P اليومية</div></div>
+        <div class="sec-head s-child"><div class="sec-num">3</div><div class="sec-title">طبيعة عمل قسم P2P اليومية</div></div>
         <p class="txt s-child">قسم P2P يتعامل يومياً مع دورة تشغيل كاملة تبدأ من فتح الطلب ومتابعته، مروراً بحالات الإيداع والسحب، ثم التعامل مع المناشدات والنزاعات بين العميل والتاجر، وانتهاءً بتوثيق الحالات والأخطاء والإجراءات التصحيحية.</p>
         <p class="txt s-child">العمل داخل القسم ليس كله بنفس الدرجة من التعقيد. بعض الحالات تكون طبيعية ولا تحتاج تدخل مباشر، وبعضها يحتاج تدخل سريع بسبب وجود مناشدة أو تأخير أو إثبات غير واضح أو سلوك متكرر.</p>
         <div class="g4 s-child">
@@ -737,7 +786,7 @@ ul.cl li::before{
 
       <!-- S4 -->
       <section id="s4" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٤</div><div class="sec-title">مهام الموظف اليومية داخل القسم</div></div>
+        <div class="sec-head s-child"><div class="sec-num">4</div><div class="sec-title">مهام الموظف اليومية داخل القسم</div></div>
         <p class="txt s-child">موظف قسم P2P يقوم بدور تشغيلي مباشر. هو يتابع الطلبات، يتعامل مع المناشدات، يرد على الاستفسارات، ويتأكد من أن الحالات التي تظهر أثناء الشفت يتم التعامل معها بشكل صحيح أو رفعها لمسؤول الشفت عند الحاجة.</p>
         <div class="sub s-child">أولاً: متابعة الطلبات</div>
         <ul class="cl s-child">
@@ -765,7 +814,7 @@ ul.cl li::before{
 
       <!-- S5 -->
       <section id="s5" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٥</div><div class="sec-title">طريقة المتابعة والتدقيق المقترحة</div></div>
+        <div class="sec-head s-child"><div class="sec-num">5</div><div class="sec-title">طريقة المتابعة والتدقيق المقترحة</div></div>
         <p class="txt s-child">ليس من الضروري متابعة كل طلب لحظة بلحظة أثناء وجوده على المنصة، لأن الطلب في وضعه الطبيعي يكون بين العميل والتاجر، وكل طرف مسؤول عن تنفيذ الخطوات المطلوبة منه خلال مدة الطلب.</p>
         <div class="rows s-child">
           <div class="row"><h4>الطلبات التي عليها مناشدة</h4><p>تدقيق كامل ومراجعة سبب النزاع والإثباتات لأنها تمثل وجود مشكلة فعلية بين الأطراف وتحتاج قرار أو إجراء.</p></div>
@@ -779,7 +828,7 @@ ul.cl li::before{
 
       <!-- S6 -->
       <section id="s6" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٦</div><div class="sec-title">مهام مسؤول الشفت</div></div>
+        <div class="sec-head s-child"><div class="sec-num">6</div><div class="sec-title">مهام مسؤول الشفت</div></div>
         <p class="txt s-child">مسؤول الشفت هو نقطة التحكم داخل الدوام، ودوره الأساسي هو ضمان أن الشفت يسير بشكل صحيح، وأن الحالات المهمة لا تتراكم أو تضيع بدون متابعة.</p>
         <div class="g2 s-child">
           <div class="card">
@@ -810,7 +859,7 @@ ul.cl li::before{
 
       <!-- S7 -->
       <section id="s7" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٧</div><div class="sec-title">الاستفادة من مسؤول الشفت كموظف داخل الشفت</div></div>
+        <div class="sec-head s-child"><div class="sec-num">7</div><div class="sec-title">الاستفادة من مسؤول الشفت كموظف داخل الشفت</div></div>
         <p class="txt s-child">في النموذج المقترح لتقليل العدد، لا يكون مسؤول الشفت دوره توجيهي فقط، بل يتم التعامل معه كجزء من التشغيل اليومي داخل الشفت. بمعنى أنه يستلم مهام كموظف طبيعي بجانب مهامه كمسؤول، مع بقاء صلاحياته في التدخل والمتابعة واتخاذ القرار.</p>
         <p class="txt s-child">هذا لا يعني تحميل مسؤول الشفت فوق طاقته، بل يعني أن طبيعة دوره أساساً قائمة على المتابعة والمعرفة بضغط الشفت، وبالتالي يمكنه استلام جزء من الطلبات أو المناشدات أو الردود التشغيلية.</p>
         <div class="callout s-child"><strong>نقطة مهمة:</strong> وجود مسؤول شفت مع موظف واحد قد يكون كافياً في الشفت، لأن المسؤول يغطي دور الإدارة والتشغيل معاً، وهذا يفتح مجال لتقليل موظف إضافي دائم داخل الشفت.</div>
@@ -827,7 +876,7 @@ ul.cl li::before{
 
       <!-- S8 -->
       <section id="s8" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٨</div><div class="sec-title">هيكل التغطية المقترح</div></div>
+        <div class="sec-head s-child"><div class="sec-num">8</div><div class="sec-title">هيكل التغطية المقترح</div></div>
         <p class="txt s-child">بناءً على توزيع المهام وإمكانية استفادة مسؤول الشفت كعنصر تشغيلي، يمكن تنظيم التغطية بالشكل التالي، مع الحفاظ على وجود مسؤول في الشفتات الأساسية لضمان القرار والمتابعة.</p>
         <div class="shifts s-child">
           <div class="shift"><b>الصباحي</b><span class="badge">مسؤول شفت + موظف</span><p>مسؤول الشفت يستلم جزءاً من التشغيل بجانب الإدارة، والموظف يتابع الحالات اليومية والمراجعات المطلوبة.</p></div>
@@ -840,7 +889,7 @@ ul.cl li::before{
 
       <!-- S9 -->
       <section id="s9" class="section">
-        <div class="sec-head s-child"><div class="sec-num">٩</div><div class="sec-title">أسباب الضغط الحالي داخل القسم</div></div>
+        <div class="sec-head s-child"><div class="sec-num">9</div><div class="sec-title">أسباب الضغط الحالي داخل القسم</div></div>
         <p class="txt s-child">جزء كبير من ضغط القسم لا يأتي من الحالات المعقدة فقط، بل من أسئلة متكررة وتوجيهات بسيطة تصل يومياً من العملاء والتجار. هذه الأسئلة تستهلك وقت الموظفين رغم أن أغلبها يمكن توضيحه داخل المنصة نفسها.</p>
         <div class="rows s-child">
           <div class="row"><h4>ماذا أفعل بعد فتح الطلب؟</h4><p>العميل أو التاجر لا يعرف الخطوة التالية. يمكن تقليل ذلك برسالة تلقائية عند فتح الطلب.</p></div>
@@ -853,7 +902,7 @@ ul.cl li::before{
 
       <!-- S10 -->
       <section id="s10" class="section">
-        <div class="sec-head s-child"><div class="sec-num">١٠</div><div class="sec-title">الحلول البرمجية المقترحة</div></div>
+        <div class="sec-head s-child"><div class="sec-num">10</div><div class="sec-title">الحلول البرمجية المقترحة</div></div>
         <p class="txt s-child">الحلول التالية تم اختيارها لأنها واقعية وقابلة للتنفيذ داخل المنصة بدون الحاجة لتغيير النظام بالكامل. الهدف منها تقليل التكرار، توضيح الخطوات، وتجهيز الحالة قبل وصولها للموظف.</p>
         <div class="g3 s-child">
           <div class="card sol">
@@ -887,19 +936,19 @@ ul.cl li::before{
 
       <!-- S11 -->
       <section id="s11" class="section">
-        <div class="sec-head s-child"><div class="sec-num">١١</div><div class="sec-title">خطة تطبيق مبسطة للحلول البرمجية</div></div>
+        <div class="sec-head s-child"><div class="sec-num">11</div><div class="sec-title">خطة تطبيق مبسطة للحلول البرمجية</div></div>
         <p class="txt s-child">يمكن تنفيذ التحسينات على مراحل بسيطة حتى لا يتم تعطيل العمل أو تحميل البرمجة مشروع كبير دفعة واحدة.</p>
         <div class="flow s-child">
-          <div class="step"><div class="step-n">١</div><h4>تجميع الأسئلة المتكررة</h4><p>حصر الأسئلة التي تتكرر يومياً من العملاء والتجار من خلال التلغرام والمناشدات.</p></div>
-          <div class="step"><div class="step-n">٢</div><h4>كتابة المحتوى</h4><p>تجهيز نصوص مختصرة وواضحة لكل سؤال وكل حالة طلب، بالعربي والإنجليزي عند الحاجة.</p></div>
-          <div class="step"><div class="step-n">٣</div><h4>ربط الرسائل بالحالات</h4><p>ربط كل Order Status برسالة تلقائية تظهر للطرف المعني حسب نوع المستخدم.</p></div>
-          <div class="step"><div class="step-n">٤</div><h4>إضافة خريطة المناشدة</h4><p>إضافة اختيار سبب المشكلة قبل فتح المناشدة وطلب البيانات الأساسية حسب السبب.</p></div>
+          <div class="step"><div class="step-n">1</div><h4>تجميع الأسئلة المتكررة</h4><p>حصر الأسئلة التي تتكرر يومياً من العملاء والتجار من خلال التلغرام والمناشدات.</p></div>
+          <div class="step"><div class="step-n">2</div><h4>كتابة المحتوى</h4><p>تجهيز نصوص مختصرة وواضحة لكل سؤال وكل حالة طلب، بالعربي والإنجليزي عند الحاجة.</p></div>
+          <div class="step"><div class="step-n">3</div><h4>ربط الرسائل بالحالات</h4><p>ربط كل Order Status برسالة تلقائية تظهر للطرف المعني حسب نوع المستخدم.</p></div>
+          <div class="step"><div class="step-n">4</div><h4>إضافة خريطة المناشدة</h4><p>إضافة اختيار سبب المشكلة قبل فتح المناشدة وطلب البيانات الأساسية حسب السبب.</p></div>
         </div>
       </section>
 
       <!-- S12 -->
       <section id="s12" class="section">
-        <div class="sec-head s-child"><div class="sec-num">١٢</div><div class="sec-title">الأثر المتوقع على القسم</div></div>
+        <div class="sec-head s-child"><div class="sec-num">12</div><div class="sec-title">الأثر المتوقع على القسم</div></div>
         <div class="g2 s-child">
           <div class="card"><div class="c-label">تقليل التواصل المتكرر</div><div class="c-val">العميل والتاجر يحصلون على التوجيه من داخل المنصة بدلاً من الرجوع للتلغرام في كل خطوة.</div></div>
           <div class="card"><div class="c-label">تسريع التعامل مع المناشدات</div><div class="c-val">المناشدة تصل بسبب أوضح وبيانات أكثر اكتمالاً، فيقل وقت السؤال والمراجعة.</div></div>
@@ -976,39 +1025,50 @@ draw();
 
 /* ── PROGRESS BAR ── */
 const bar = document.getElementById('bar');
-window.addEventListener('scroll', () => {
-  const max = document.body.scrollHeight - window.innerHeight;
-  bar.style.width = (max > 0 ? (window.scrollY/max)*100 : 0) + '%';
-}, {passive:true});
+const main = document.querySelector('.main');
+const hero = document.querySelector('.hero');
+function updateProgress(){
+  const max = main.scrollHeight - main.clientHeight;
+  bar.style.width = (max > 0 ? (main.scrollTop / max) * 100 : 0) + '%';
+}
+main.addEventListener('scroll', updateProgress, {passive:true});
 
-/* ── INTERSECTION OBSERVER — section reveal ── */
+/* ── SIDEBAR COLLAPSE ── */
+const logoToggle = document.querySelector('.logo');
+logoToggle.addEventListener('click', () => {
+  document.body.classList.toggle('sidebar-collapsed');
+});
+
+/* ── SINGLE TAB VIEW ── */
 const sections = [...document.querySelectorAll('.section')];
 const navLinks = [...document.querySelectorAll('.nav a')];
 
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) e.target.classList.add('vis');
+function showSection(id){
+  const target = document.getElementById(id) ? id : sections[0]?.id;
+  if(hero){
+    hero.classList.toggle('is-hidden', target !== 's1');
+  }
+  sections.forEach(section => {
+    const isActive = section.id === target;
+    section.classList.toggle('active-panel', isActive);
+    if(isActive) section.classList.add('vis');
   });
-},{threshold:.06, rootMargin:'0px 0px -30px 0px'});
-sections.forEach(s => io.observe(s));
-
-/* ── ACTIVE NAV LINK ── */
-function syncNav(){
-  let cur = sections[0]?.id;
-  sections.forEach(s => {
-    if(window.scrollY >= s.offsetTop - 180) cur = s.id;
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + target);
   });
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+  main.scrollTop = 0;
+  updateProgress();
+  if(target) history.replaceState(null, '', '#' + target);
 }
-window.addEventListener('scroll', syncNav, {passive:true});
-syncNav();
 
-navLinks.forEach(a => {
-  a.addEventListener('click', () => {
-    navLinks.forEach(x => x.classList.remove('active'));
-    a.classList.add('active');
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    showSection(link.getAttribute('href').slice(1));
   });
 });
+
+showSection(location.hash ? location.hash.slice(1) : (sections[0]?.id || ''));
 </script>
 </body>
 </html>
